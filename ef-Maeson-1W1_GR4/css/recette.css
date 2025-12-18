@@ -1,0 +1,190 @@
+.global {
+    background-color: rgb(248, 230, 169);
+    max-width : 1100px;
+    margin: 0 auto;
+    padding: 21px;
+    z-index: 2;
+}
+
+body {
+    background-color:rgb(255, 208, 0);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.recette {
+display: flex;
+flex-wrap: wrap-reverse;
+}
+
+.recette__image {
+ transform: rotate(-10.5deg);
+}
+
+.recette__image:hover{
+  transform: rotate(5deg);
+  transition: transform 500ms ease-in-out;
+}
+
+.recette__figure {
+    border: 3px solid rgba(45, 45, 45, 0.301);
+    border-radius: 05%;
+    padding: 10px;
+}
+
+.recette__figcaption {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 5px;
+    background-color: rgba(41, 41, 41, 0.134);
+}
+.recette__img {
+    width: 350px;
+    height: 300px;
+}
+
+h1 {
+    font-family: 'DynaPuff', cursive;
+    font-style: normal;
+    font-size: 4.75em;
+    text-align: left;
+    color: rgb(0, 0, 0);
+}
+
+h2 {
+    font-family: 'DynaPuff', cursive;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+}
+
+h3 {
+    font-family: 'DynaPuff', cursive;
+    color: rgb(0, 0, 0);
+}
+
+.Home-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    filter: invert(22%) sepia(96%) saturate(2100%) hue-rotate(195deg) brightness(95%) contrast(105%);
+}
+
+.Home-button:hover{
+    filter: invert(22%) sepia(96%) saturate(2100%) hue-rotate(360deg) brightness(110%) contrast(110%);
+}
+
+.recette{
+  flex-wrap: wrap;           
+  align-items: flex-start;
+  gap: 30px;
+}
+
+/* Cette partie du code est un peu plus avancée */
+/* je l’explique ici pour mieux comprendre ma logique */
+
+/* Bloc texte 1 = Ingrédients */
+.recette .recette__div:first-child{
+  flex: 1 1 420px;
+  /* 
+    1 = le bloc peut grandir
+    1 = il peut aussi rétrécir
+    420px = largeur de base pour que le texte sois lisible
+    sa permet que le texte s’adapte selon la taille de l’écran
+  */
+
+  order: 2;
+  /*
+    order sert a changer l’ordre d’affichage visuel
+    meme si dans le html le texte est avant,
+    ici il passe apres l’image sans toucher au html
+  */
+}
+
+/* Bloc image */
+.recette .recette__image{
+  flex: 0 0 380px;
+  /*
+    0 = l’image ne grandit pas
+    0 = elle ne rétrécit pas
+    380px = largeur fixe pour que l’image reste stable
+    comme sa elle se déforme pas selon l’écran
+  */
+
+  order: 1;
+  /*
+    force l’image a s’afficher avant le texte
+    dans le layout flexbox
+  */
+}
+
+/* Bloc texte 2 = Préparation */
+.recette .recette__div:nth-child(2){
+  flex: 1 1 100%;
+  /*
+    le bloc peut grandir et rétrécir
+    100% = prend toute la largeur disponible
+    sa met la préparation en dessous des autres éléments
+  */
+
+  order: 3;
+  /*
+    place la section préparation en dernier
+    donc sous l’image et les ingrédients
+  */
+}
+
+/* Sécurité pour etre sur que la préparation reste large */
+.recette__div:nth-child(2){
+  width: 100%;
+  /*
+    assure que le bloc prend toujours toute la largeur
+    meme si flexbox réagit différemment selon l’écran
+  */
+}
+
+/* Deuxieme recette seulement */
+.recette:nth-of-type(2){
+  flex-direction: row-reverse;
+  /*
+    inverse l’ordre horizontal juste pour la 2e recette
+    sa crée une alternance visuel (gauche / droite)
+    sans modifier le html
+  */
+}
+
+/* Image de la deuxieme recette */
+.recette:nth-of-type(2) .recette__image{
+  transform: rotate(10.5deg);
+  /*
+    rotation inverse pour varier le style
+    et pas avoir deux images identique visuellement
+  */
+}
+
+/* Hover inversé pour la deuxieme image */
+.recette:nth-of-type(2) .recette__image:hover{
+  transform: rotate(-5deg);
+  /*
+    animation au survol qui va dans l’autre sens
+    sa rend l’effet plus dynamique
+  */
+}
+
+/* Taille différente pour l’image 2 */
+.recette:nth-of-type(2) .recette__img{
+  width: 450px;
+  /*
+    image un peu plus grosse pour différencier
+    la deuxieme recette des autres
+  */
+}
